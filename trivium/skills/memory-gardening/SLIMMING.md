@@ -10,6 +10,24 @@ A pass whose stats show full alias and link coverage, no near-duplicates,
 and one or two memories over the cap is a **weight pass**: run steps 1 and 2
 of the skill, this file, then steps 9 and 10.
 
+## Before slimming: is slimming the remedy?
+
+Two checks, from the export and the `Last gardened:` line in
+`<slug>/conventions`:
+
+- **Regrowth.** A memory in the slim set that an earlier pass slimmed within
+  the month holds a record that grows with the work. Move it to a ledger
+  file in the repo by the taxonomy's three moves (*A record that grows with
+  the work belongs in the repo*) and skip the steps below for it.
+- **Load.** Name the kind of session that reads this memory and add up
+  everything that session reads with it. Parts that will be loaded together
+  again are one memory for this purpose: split by **when each part is
+  needed** — by unit of work, or by lookup against reading whole — so the
+  load falls, and report the load before and after.
+
+Done when every memory in the slim set is marked *slim* or *move to the
+repo*, and each *slim* has a load figure.
+
 ## Steps
 
 ### 1. Sort the hot body on disk
@@ -64,8 +82,9 @@ Done when every cold memory passes that check.
 
 `memorize` the slim body onto the hot mnemonic with its full tag set. For a
 focus, GROUND TRUTH gains one pointer per cold memory — `<mnemonic> — load
-when <task>` — and FOLLOW-UPS gains one line naming the history memory that
-holds the retired tombstones.
+when <task>` — up to the taxonomy's budget of ten; past it the whole list
+moves to the project's index and GROUND TRUTH points there. FOLLOW-UPS gains
+one line naming the history memory that holds the retired tombstones.
 
 Archive the old hot body whole: `memorize` it verbatim as
 `<slug>/history/<yyyy-mm>-<arc>` with tags `["project:<slug>", "archive"]`.

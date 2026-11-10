@@ -146,6 +146,15 @@ Follow-ups get a tombstone (`shipped <hash>`) when they land. Silent removal
 is how a list rots: the next session re-plans work that already shipped. A
 tombstone keeps its line while the focus is under the cap below; at the cap
 the oldest shipped lines move to history and one pointer line replaces them.
+A project that keeps a retired-follow-ups file in its repo moves a shipped
+line there, tombstone intact, at the retro that closes it.
+
+**GROUND TRUTH names at most ten cold memories.** Every retirement adds a
+pointer, so an unbudgeted list becomes the weight it was meant to relieve:
+on the 2026-11 forsyte pass the pointers were 5.7k of a 12.4k focus, naming
+46 memories, 19 of them recalled once or never. Past ten, the list moves
+whole to one **index** — a hub line, an index memory, or a README beside the
+repo's ledgers — and GROUND TRUTH carries one pointer to that index.
 
 ## Weight: hot and cold
 
@@ -164,7 +173,20 @@ ruling; on the 2026-09 forsyte pass the focus had reached 32k and the
 rulings ledger 21k while every spoke in the corpus was aliased, linked, and
 unduplicated — the weight sat in two memories.
 
-Sort content by **when it is needed**, not by when it was learned:
+**The cap bounds one memory; the cost is the load.** A session's **load** is
+everything its entry step reads before work starts: the seeds, the day's
+hubs, and every memory a skill or the conventions tells that kind of session
+to read. Weigh the load beside each memory. A split whose parts the same
+session reads together meets the cap and leaves the load where it was: on
+the 2026-11 forsyte pass a 36k ledger became three memories under the cap
+and a read still carried 30k of them, inside a load of 100k across ten
+memories, four of them capped.
+
+Sort content by **when it is needed**, not by when it was learned, and by
+**reach**, not by size. What every unit of work needs — every chapter, every
+module — stays to hand at any size. What has served its purpose moves to
+colder storage, however small: a research deep-dive that settled one chapter
+is cold the day that chapter passes.
 
 | Content                                                | Home                                                                 |
 | ------------------------------------------------------ | -------------------------------------------------------------------- |
@@ -173,6 +195,8 @@ Sort content by **when it is needed**, not by when it was learned:
 | The evidence and site history behind a ruling          | a `learned` log spoke, cold; the ledger names it                     |
 | A working list — debts owed, facts still unverified    | its own `learned` spoke, cold                                        |
 | Follow-ups shipped more than a week ago                | `<slug>/history/<yyyy-mm>-<arc>`, verbatim, tombstones intact        |
+| A record that grows with the work                      | a **ledger file** in the repo, keyed by unit of work; a pointer memory keeps its aliases |
+| Research or history that has served its purpose        | a file in the repo; a pointer memory keeps its aliases               |
 
 **Retiring** is the move from hot to cold, in this order: write the cold
 memory, verify it with a tag-filtered recall, then rewrite the hot one with a
@@ -180,6 +204,41 @@ pointer in the content's place. Text moves verbatim. Each quoted phrase,
 hash, or "still open" claim it carries is checked against its source as it
 moves — a claim that rode in the focus for weeks has usually drifted, and
 retiring is the one time every line is read.
+
+### A record that grows with the work belongs in the repo
+
+In a code project a decision ends up in the code, a test, or a lint rule,
+and memory keeps only the lesson. Some artifacts cannot hold their own
+decisions: prose, where a deliberate oddity reads exactly like a slip; a
+dataset; a design still on paper. There every session makes **rulings** that
+must live beside the artifact, and nothing throttles them — the retro's
+budget counts lessons, and a ruling dropped is a ruling re-litigated. A
+memory holding such a record outgrows any cap in days: forsyte's two ledgers
+grew about 1k characters a day, and its hot memories were back over the cap
+one evening after a weight pass.
+
+The sign is **regrowth**: a memory slimmed within the month and over the cap
+again. Regrowth means the content is a record, and a record goes to a
+**ledger file** in the repo. A ledger was always loaded whole by exact name,
+so it gives up nothing semantic recall offered; as a file it is grepped by
+unit of work, grows by one-line diffs, keeps its history in git, and can be
+read and corrected by the user.
+
+- **Declare the directory** in `<slug>/conventions` and in the project's
+  `CLAUDE.md` or `AGENTS.md`, with a README that says what each kind of
+  session reads from it and where a new ruling lands.
+- **Write a ruling to its file in the session that makes it**: under the
+  heading of the unit of work it binds, or in the standing file when it
+  binds several. A dictionary of ruled words is consulted by `grep`, one
+  lookup per candidate.
+- **Move a memory out** by script: copy its body verbatim from an export
+  into the file, check that every line arrived, then replace the body with
+  a pointer to the file. The memory keeps its mnemonic, aliases, tags, and
+  links, so questions and hub citations still route to it.
+
+On the 2026-11 forsyte pass this moved 47 memories into files, took the
+corpus from 1,072k to 682k characters, and cut an editing read's load from
+about 100k to 44k.
 
 ## Tool semantics worth knowing
 

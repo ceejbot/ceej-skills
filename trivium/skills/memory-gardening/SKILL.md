@@ -76,7 +76,8 @@ old export.
 The report gives recall concentration, never-recalled share, net-negative
 ratings, off-prefix and off-shape mnemonics, tag coverage, hubs present
 versus themes in use, alias coverage, weight (seeds, hubs, and spokes over
-the cap), and lexical near-duplicate pairs. Also
+the cap), load (the seeds, the two largest hubs, and every spoke recalled a
+quarter as often as the focus), and lexical near-duplicate pairs. Also
 run `trivia automerge --dry-run` once; on a corpus of distinct slugs it finds
 nothing, which confirms the duplicates are in the bodies and need step 5.
 Before triage, also grep the export bodies for `</content>` and
@@ -109,7 +110,10 @@ Present the numbers and five decisions:
 - **Which lessons are general.** Candidates are the tooling, orchestration,
   and idiom spokes; the user confirms the `general:<domain>` tags.
 - **The slim set.** Every hot memory the weight section reports over the
-  cap, with the homes you propose for its content. When the slim set is the
+  cap, with the homes you propose for its content, and the **load** line
+  beside it: what a session reads in all. A memory back in the slim set
+  within a month of its last slimming is **regrowth**; propose a ledger file
+  in the repo for it, and let the user rule. When the slim set is the
   pass's only finding, say so: it is a weight pass, and
   [`SLIMMING.md`](SLIMMING.md) names the steps it runs.
 

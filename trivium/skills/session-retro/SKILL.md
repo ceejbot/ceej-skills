@@ -199,8 +199,13 @@ write the line; a repo name alone is ambiguous across clones and worktrees.
 Retros hold durable lessons; state lives here.
 
 **The focus holds state.** A ruling, a protected decision, or a working list
-made this session is a spoke saved in step 5, and the focus gains one GROUND
-TRUTH pointer to it: `<mnemonic> — load when <task>`.
+made this session has a home outside it. Where `<slug>/conventions` declares
+a ledger directory, that home is the ledger file, and the line was written
+in the session that made the ruling; check it is there. Otherwise it is a
+spoke saved in step 5, and the focus gains one GROUND TRUTH pointer to it:
+`<mnemonic> — load when <task>`. GROUND TRUTH names at most ten cold
+memories; at ten, the pointer goes into the project's index instead
+(taxonomy, *current-focus*).
 
 **Then verify the write with a tag-filtered recall** — `recall(query =
 "<slug>/current-focus", tags = ["project:<slug>"], limit = 1, truncate =
@@ -222,6 +227,13 @@ two month-only names differ by one token and embed inside `memorize`'s 0.15
 auto-merge radius, so the October log lands inside September's with a
 unioned tag set and nothing looks wrong. Read every `memorize` response for
 "merged with" before trusting that a new memory exists.
+
+**Regrowth changes the remedy.** A focus or ledger that was slimmed within
+the month and is over the cap again holds a record that grows with the work,
+and another weight pass will not hold. Write the FOLLOW-UPS line as
+`<memory> regrew to <N> chars since <date> · move its record to a repo file`
+(taxonomy, *A record that grows with the work belongs in the repo*) and tell
+the user in the bill.
 
 **Check the frontier against git before closing.** `git log -1
 --format='%h %cI'` and `git tag --sort=-creatordate | head -1`: FRONTIER
@@ -264,7 +276,7 @@ on the same scope produces invented lessons; decline it and say why.
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | Memorize the diff or session transcript                | Git has it. Trivia holds the *meaning* you extracted.                                     |
 | Memorize "currently debugging X" as a retro            | State, not a lesson. It belongs in `current-focus`.                                       |
-| Park a ruling or a working list in `current-focus`     | The focus is loaded every session. Keep the ruling or list in a spoke the focus points to. |
+| Park a ruling or a working list in `current-focus`     | The focus is loaded every session. Keep the ruling or list in the ledger file, or in a spoke the focus points to. |
 | Save a lesson without running step 4                   | Four memories saying "nightly fmt got skipped" is how a corpus drowns its own lessons.    |
 | Save a spoke with no alias                             | The slug loses to older, vaguer memories; the lesson is unfindable by the session it's for.|
 | Give every spoke its own hub line                      | The hub is a working set; a line per spoke saturates the cap in weeks and buries the costly-to-forget rules. Cluster, or ship the spoke lineless. |

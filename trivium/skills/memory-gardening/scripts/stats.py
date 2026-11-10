@@ -7,7 +7,8 @@ Reads the markdown files `trivia export` writes (YAML frontmatter + body) and
 prints the numbers memory-gardening triages on: recall concentration, never-
 recalled share, net-negative ratings, kind/theme tag coverage, hubs present
 versus themes in use, mnemonic prefix and shape drift, alias coverage, the
-weight of the project's hot memories, and lexical near-duplicate candidates.
+weight of the project's hot memories, the load a session reads before work
+starts, and lexical near-duplicate candidates.
 Reading files bumps no recall counters, unlike MCP recall, so this is the
 safe way to look at a whole corpus.
 
@@ -210,6 +211,24 @@ def main():
         print("  %6d  rc=%4d  %s" % (r["size"], r["rc"], r["mn"]))
     if not heavy:
         print("  none")
+
+    section("load (what a session reads before work starts; the cap bounds one memory, this is the cost)")
+    seeds = [r for r in hot if "/habits/" not in r["mn"]]
+    hub_rows = sorted((r for r in hot if "/habits/" in r["mn"]), key=lambda r: -r["size"])
+    seed_load = sum(r["size"] for r in seeds)
+    hub_load = sum(r["size"] for r in hub_rows[:2])
+    focus = next((r for r in seeds if r["mn"] == slug + "/current-focus"), None)
+    # A spoke recalled a quarter as often as the focus is being read by habit,
+    # whatever the taxonomy calls it; ten recalls is the floor for a young corpus.
+    floor = max(10, focus["rc"] // 4) if focus else 10
+    habit = sorted((r for r in own if r not in hot and r["rc"] >= floor), key=lambda r: -r["size"])
+    print("seeds: %d; the two largest hubs: %d" % (seed_load, hub_load))
+    print("read by habit (rc >= %d, a quarter of the focus's recalls):" % floor)
+    for r in habit:
+        print("  %6d  rc=%4d  %s" % (r["size"], r["rc"], r["mn"]))
+    if not habit:
+        print("  none")
+    print("load estimate: %d characters" % (seed_load + hub_load + sum(r["size"] for r in habit)))
 
     section("lexical near-duplicate candidates (jaccard on mnemonic tokens >= %.2f)" % thr)
     toks = {r["mn"]: tokens(r["mn"]) for r in rows}
