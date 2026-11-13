@@ -190,7 +190,21 @@ with its tags.
 they were noise. Ranking learns from this; it is what keeps the caps
 meaningful next time.
 
-### 8. Plan before editing
+### 8. Check the between-retros rule
+
+```
+rg -n 'Between retros' AGENTS.md CLAUDE.md
+```
+
+The rule governs the `memorize` calls this session makes before its retro
+(taxonomy, *Between retros*): three kinds of thing, each written once, and a
+decision about a document goes into the document. It only works from the
+agent instruction file, which is in context when no skill is. A project
+bootstrapped before the rule existed lacks it: add the second paragraph of
+`project-trivia-setup` step 5's block to the instruction file the project
+already uses, and tell the user. Done when the file has the paragraph.
+
+### 9. Plan before editing
 
 Use the host's plan mode when it is available; otherwise present and maintain
 a plan before editing. The plan for the confirmed focus must **explicitly
@@ -209,6 +223,7 @@ code is written.
 | Trust the host's startup git snapshot                    | It was taken when the conversation began; branch, HEAD, and cleanliness drift during a session. |
 | Start editing files before planning                      | Defeats "plan from the jump." Confirm, verify, plan, then act.                               |
 | Write a retro here                                       | That's `session-retro`'s job. This skill reads, rates, and tombstones shipped follow-ups.    |
+| Memorize findings or rulings as the session goes         | The retro writes lessons, and a ruling lives in its document. Between retros memory takes a correction, a standing fact, or an outside pointer. |
 | Fabricate context when trivia isn't bootstrapped         | No memory means no recall. Point at `project-trivia-setup` and stop.                         |
 
 ## Example

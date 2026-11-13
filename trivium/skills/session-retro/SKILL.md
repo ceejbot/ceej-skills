@@ -48,16 +48,21 @@ asks "did anything surprise you?" fails exactly when it matters.
 - **Landed:** `git log --since=<scope start>` and `gh pr list --author=@me
   --state=all --search "updated:>=<date>"`; plus reviews posted, documents
   written, and messages sent, which git does not see.
+- **Written:** the memories created since the scope began: export with the
+  project tag and read each file's `created_at`. They count against the cap
+  of three. One that is a running copy of a document's rulings is replaced
+  by a pointer to the document (taxonomy, *Between retros*); the rest get
+  their alias and hub placement in step 5.
 - **Surprised:** scan the scope for the model's own self-corrections ("one
   correction to my earlier report", "I called it wrong", "false alarm"),
   the user's corrections, a tool-error cluster, an amended or reverted
   commit, and a review finding that changed a verdict. Each hit is a
   candidate for step 3.
 
-Present both lists in a line or two and let the user **veto**, not recall.
-Both empty, or the last retro under two hours old in this project: run
+Present the lists in a line or two each and let the user **veto**, not
+recall. All empty, or the last retro under two hours old in this project: run
 the *Smooth sailing* pass below and stop. Budget for that pass: five tool
-calls. Either list non-empty: continue with the candidates as step 3's
+calls. Any list non-empty: continue with the candidates as step 3's
 starting set.
 
 ### 1. Recall the hubs for the themes this session touched

@@ -156,6 +156,36 @@ on the 2026-11 forsyte pass the pointers were 5.7k of a 12.4k focus, naming
 whole to one **index** — a hub line, an index memory, or a README beside the
 repo's ledgers — and GROUND TRUTH carries one pointer to that index.
 
+## Between retros
+
+The retro writes the lessons. Before it, a session's memory writes are few
+and small: `memorize` takes three kinds of thing.
+
+- **A correction** the user makes to how the agent works: one short spoke in
+  the body format above, with its kind and theme tags.
+- **A standing fact** the user states that a later session needs: a
+  preference, who owns what, a rule of the house.
+- **An outside pointer** the user would otherwise restate: an issue URL, a
+  commit hash, a document's path.
+
+Each is written once and left alone. The retro gives it its alias and hub
+placement and counts it against the retro's budget. Findings, work state, and
+lessons wait for the retro, which sorts them into spokes and `current-focus`.
+
+**A ruling lives in the artifact it rules on.** When the user decides
+something about a document under work, write the decision into that
+document's own decided list in the same turn, or into the ledger file where
+the project declares a ledger directory. Memory gets one pointer per
+document, written at the retro: its path, what it holds, when to load it. A
+running copy of the rulings in memory is re-sent whole on every change and
+goes stale between rewrites. In one 2026-11 session two such copies each said
+the user had not ruled after she had, one was rewritten six times, and the
+retro's budget of three was spent before the retro began.
+
+This rule has to reach a session that never invokes a trivium skill, so its
+short form lives in the project's agent instruction file:
+`project-trivia-setup` writes it there and `session-start` checks for it.
+
 ## Weight: hot and cold
 
 A **hot** memory is one a session loads by default: the seeds, every hub,

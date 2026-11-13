@@ -119,9 +119,20 @@ and follow the trivium taxonomy (seeds, `habits/<theme>` hubs, and
 `worked` / `avoid` / `learned` spokes). Themes: <list>. Open sessions with
 `session-start`, close them with `session-retro`, and run `memory-gardening`
 when lessons stop surfacing.
+
+Between retros, memorize three kinds of thing: a correction the user makes
+to how you work, a standing fact a later session needs, and an outside
+pointer the user would otherwise restate. Write each once, as one short
+spoke (`<slug>/avoid/<handle>` or `<slug>/learned/<handle>`, tagged
+`project:<slug>`, its kind, and one `theme:`), and leave it for the retro.
+A decision about a document goes into that document's own decided list in
+the turn it is made; memory gets one pointer to the document at the retro.
 ```
 
 This keeps the convention discoverable even if the trivia tag ever drifts.
+The second paragraph is the one rule that must be in context when no trivium
+skill is: it governs every `memorize` call between `session-start` and
+`session-retro`. Its long form is the taxonomy's *Between retros*.
 
 ### 6. Report back
 
