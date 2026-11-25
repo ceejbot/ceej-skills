@@ -297,5 +297,24 @@ about 100k to 44k.
   on `keep`. Follow a merge with `edit(keep, remove_tags = …)` to restore a
   clean tag set, and `remove_mnemonics` when the old name should stop
   attracting recall (archives), or leave it when it should (spokes).
+- `edit(new_mnemonic = …)` fails with `UNIQUE constraint failed:
+  mnemonics.text` when the new name already exists as an alias, on this
+  memory or another. Choose a different name, or remove the alias first.
+- `import` matches an existing memory by UUID, replaces its body, and adds
+  any aliases the file lists. It ignores a changed mnemonic or tag list and
+  reports the memory `unchanged` when only those differ. A file with a fresh
+  UUID creates a memory carrying the file's tags and skips `memorize`'s
+  auto-merge, which makes it the way to create a hub or a history memory
+  whose name sits close to its siblings'.
+- The `trivia` command line carries `merge`, `link`, `memorize -t <tag>`,
+  `add-mnemonic`, `remove-mnemonic`, `export`, and `import`. Renames and
+  tag add/remove exist only in MCP `edit`. Command-line `memorize` onto an
+  existing mnemonic replaces the tag set and keeps the UUID, aliases, links,
+  and recall counters (593 of 593 writes verified on the 2026-11 pika pass),
+  so a script can retag a corpus. Put `--` before the positional arguments:
+  a body that starts with a dash parses as a flag.
+- `recall` prints every link a memory has, in both directions, and
+  `truncate` shortens only the body. A hub that every spoke of its theme
+  links to prints one mnemonic per spoke on each recall.
 - There is no delete. Merge is the only removal, and an export is the only
   undo.

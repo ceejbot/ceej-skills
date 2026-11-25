@@ -12,6 +12,10 @@ starts, and lexical near-duplicate candidates.
 Reading files bumps no recall counters, unlike MCP recall, so this is the
 safe way to look at a whole corpus.
 
+The export may be the whole store. The report covers only this project's
+memories: those tagged `project:<slug>`, plus those whose mnemonic begins
+with the slug or an old slug.
+
 Extra positional arguments are old project slugs; their tokens are dropped
 from the near-duplicate comparison along with the current slug's.
 
@@ -93,11 +97,23 @@ def main():
     export_dir, slug, old_slugs = args[0], args[1], args[2:]
 
     rows = [r for r in (parse(p) for p in sorted(glob.glob(os.path.join(export_dir, "*.md")))) if r]
-    n = len(rows)
-    if not n:
+    if not rows:
         print("no memories found in", export_dir)
         return
     project_tag = "project:" + slug
+    # A whole-store export holds every project. Keep this project's memories:
+    # the ones carrying its tag, plus the ones named for it (current or old
+    # slug) that never got the tag.
+    prefixes = [re.escape(s.lower()) + r"[ /:_-]" for s in (slug, *old_slugs)]
+    exported = len(rows)
+    rows = [r for r in rows
+            if project_tag in r["tags"] or any(re.match(p, r["mn"].lower()) for p in prefixes)]
+    n = len(rows)
+    if not n:
+        print("no %s memories among the %d in %s" % (slug, exported, export_dir))
+        return
+    if n < exported:
+        print("(%d of %d exported memories belong to %s; the rest are other projects')" % (n, exported, slug))
     slug_tokens = set()
     for s in [slug, *old_slugs]:
         slug_tokens |= set(re.split(r"[^a-z0-9]+", s.lower()))

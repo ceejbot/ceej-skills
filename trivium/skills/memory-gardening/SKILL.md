@@ -140,22 +140,34 @@ files over that corpus:
 
 - **`decisions.tsv`** — one row per memory: mnemonic, kind, theme, action
   (`keep` / `archive` / `seed`). Kind comes from the mnemonic's second
-  segment or, for legacy shapes, from the body. Theme comes from a keyword
-  first pass over mnemonic, tags, and body; step 5's agents correct it.
+  segment or, for legacy shapes, from the body. Theme comes from the
+  memory's single `theme:` tag. For the memories without one, write a
+  digest with one line each (index, mnemonic, topical tags, the first 300
+  characters of the body) and hand it to a classifier agent with the
+  closed theme list, one definition per theme, and a `STATE` bucket for
+  memories that are not lessons; about 200 lines per agent. Step 5's
+  agents correct what it misfiles. On the 2026-11 pika pass two agents
+  themed 434 memories in half a minute each, and the buckets showed two
+  clusters the approved list lacked; take new themes back to the user.
 - **`renames`** — every on-prefix mnemonic outside the taxonomy table
   (`<slug>/reference/…`, bare `<slug>/<thing>`, sentences with spaces) gets a
   target `<slug>/<kind>/<handle>`; every `<old-slug>/…` becomes `<slug>/…`.
   Renames run first in step 7, before anything merges into the new name.
-- **`themes/<theme>/`** — the export files copied into one directory per
-  theme, so each step-5 agent reads only its slice.
+- **`themes/<theme>.md`** — one file per theme, so each step-5 agent reads
+  only its slice: the existing hub's body first, then a block per memory
+  with its mnemonic, kind, recall count, rating, existing aliases, and
+  body. Frontmatter noise stays out.
 
 Done when every memory in the export appears in `decisions.tsv` exactly
 once and every `keep` row has a kind and a theme.
 
 ### 5. Dedupe by theme — fan out over the files
 
-One fresh-context agent per theme, reading `themes/<theme>/` (never the
-MCP). Each returns JSON:
+One fresh-context agent per theme, reading `themes/<theme>.md` (never the
+MCP). Write the brief once as a file beside the slices (the output schema,
+the hub-line format, the validation the agent runs on its own output) and
+give each agent the brief's path, its theme, and its two file paths; small
+themes can share an agent. Each writes `proposals/<theme>.json`:
 
 - **Merge sets**: groups that state one lesson; the survivor's mnemonic
   (prefer the most-recalled; use the *renamed* name if step 4 renamed it); a
@@ -167,6 +179,11 @@ MCP). Each returns JSON:
   *different* question, since the op compiler dedupes by exact string and
   a paraphrase of an existing alias lands as a near-duplicate.
 - **Generality**: project-only or `general:<domain>`, with a one-line reason.
+  Agents are generous here: on the 2026-11 pika pass they proposed a
+  general tag for 343 of 598 lessons. Apply a proposal only to a lesson
+  recalled three or more times with a net rating of zero or better (79 of
+  those 343), and name the domains that have a `general/habits/` hub in the
+  brief so the tags land on hubs that exist.
 - **Misfiled**: memories that belong in another theme.
 - **Links**: related-but-distinct pairs.
 - **Hub lines**: the theme's working set, at most twelve lines, most
@@ -186,8 +203,12 @@ MCP). Each returns JSON:
 
 Validate the set with a script before reading it: every mnemonic exists in
 the export, none is claimed by two themes or two merge sets, every merge set
-has a body and aliases, every link endpoint resolves. Then read every merge
-set and hub line yourself; reject with a reason or accept. Misfiled memories
+has a body and aliases, every link endpoint resolves, no proposed alias
+repeats an existing one, every hub line parses. Normalize shapes first: an
+agent will write an alias as a bare string where the schema wants a list.
+Then read every merge set and hub line yourself; reject with a reason or
+accept. A merge set whose agent notes that the members run different checks
+is a link, since a merge cannot be undone. Misfiled memories
 go to one follow-up agent for aliases and a theme tag.
 
 Done when every theme's proposal validates and you have read all of it.
@@ -220,20 +241,33 @@ the whole point of gardening them.
 
 ### 7. Compile the op list and execute it
 
-A script turns the accepted proposals into one JSONL op list per theme, in
-this order per memory: `rename` → `merge` (one per discard) → `memorize`
-(survivor body with its full tag set) → `edit_tags` (add kind/theme/general;
-remove legacy kinds, `retro`, and every tag a merge absorbed) → `aliases` →
-`link` (spoke → its theme hub; each related pair). `memorize` replaces the
-tag set and keeps aliases, so it precedes the alias edit. Links target hubs
-written in step 6.
+Renames run first and by hand: MCP `edit` is the only tool that renames.
+Take a fresh export after them, so every later file carries final names.
 
-Run the smallest theme's list yourself first to confirm the semantics hold,
-then hand each remaining list to an executor agent with one instruction:
-execute in file order, record failures, never improvise. Read the reports.
+A script then turns the accepted proposals into one JSONL op list per theme,
+in this order: `merge` (one per discard) → `memorize` for every surviving
+memory (its body, the merged body for a survivor, and its FULL final tag
+set: project, kind, theme, the general and topical tags it keeps; legacy
+kinds, `retro`, and tags a merge absorbed left out) → `unalias` (each
+discard's old name off its survivor) → `alias` → `link` (each related
+pair). Spoke → hub links form one last list, run after every theme, once
+misfiled spokes carry their final theme. `memorize` replaces the tag set
+and keeps aliases, links, and counters, so one write sets a memory's tags.
+New hubs are created by `import` from files with fresh UUIDs; existing hubs
+are `memorize` ops.
 
-Done when every executor reports, and each failure is either expected (a
-rename of something already archived) or resolved by hand.
+A second script executes a list verbatim through the `trivia` command line
+(taxonomy, *Tool semantics*), logging each failure and the index it reached
+so a rerun resumes. Detect an auto-merge by the response's exact wording;
+a substring test on "merged" fires on mnemonics that contain the word. Run
+the smallest theme's list first, then verify it against a tag-filtered
+export: every body and tag set equals its op, and UUID, recall count,
+aliases, and links survived. Then run the rest. The pika pass ran 1,743
+ops this way with no executor agents.
+
+Done when every list has run, a fresh export shows every `memorize` op's
+body and tags persisted, and each logged failure is either expected or
+resolved by hand.
 
 ### 8. Turn process lessons into skill patches
 
@@ -288,7 +322,7 @@ You: [rename keeper → history/…; merge ×16; edit tags + remove 16 aliases]
      [decisions.tsv, themes/ staged; 8 theme agents → 59 merge sets, 60 misfiled, 71 hub lines + 11 evict candidates; validator: 0 errors]
      [read every merge set and hub; accepted; two hubs clustered to fit, 9 lines evicted, one theme (installer) split after clustering couldn't hold it]
      [memorize 9 project hubs + 4 general hubs]
-     [ops compiled: ~1,400 calls; ran memory (17) by hand; 8 executors for the rest, 2 expected failures]
+     [ops compiled: ~1,400 calls; ran memory (17) first and verified it; the script ran the rest, 2 expected failures]
      [patched session-start step 6; rerun the stage-6 recall with full_text_search="native" → top hit]
      448 → 341 memories, 9 project hubs + 4 general hubs, every spoke aliased and linked.
      The failing recall now returns boltzmann/learned/installer-digests-lock-native-into-generation-id first.
