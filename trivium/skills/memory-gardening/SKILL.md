@@ -94,6 +94,13 @@ Present the numbers and five decisions:
 - **The adoption set.** The step-1 stray sweep's list of project-relevant
   memories missing `project:<slug>`. The user says which get adopted (tagged
   into the project and gardened with it) and which stay a shared pool.
+  Findings written by the `research` skill are a pool of their own: they
+  carry `research/<topic>` tags, sentence mnemonics, and no kind, by that
+  skill's contract. Leave them out of the adoption set, keep each root
+  memory (`Core memory for <topic> research`) in the project, and offer to
+  untag leaves an earlier session tagged in. On the 2026-12 running-notes
+  pass 209 such leaves were a third of the project's corpus and competed
+  with lessons in every project-scoped recall.
 - **The theme list.** Read it from `<slug>/conventions`; propose additions
   for clusters the stats show. Propose a split only for a theme whose hub
   cannot hold its live rules even after clustering and eviction (over forty
@@ -106,7 +113,11 @@ Present the numbers and five decisions:
   reads like an empty bootstrap note, but `session-start` and
   `project-trivia-setup` match it by exact mnemonic, and a merged alias on a
   history memory does not match. Before naming any other memory, `rg` the
-  trivium skills for its mnemonic; a hit means it is a sentinel, not state.
+  trivium skills, the other installed plugins, and the project's
+  `.claude/commands/` for its mnemonic; a hit means it is a sentinel, not
+  state. The relay plugin matches `<slug>/handoff` by exact name, and a
+  project command can match names of its own (`<slug>/portfolio`,
+  `<slug>/projects/<name>`); step 4 leaves those names and tags alone too.
 - **Which lessons are general.** Candidates are the tooling, orchestration,
   and idiom spokes; the user confirms the `general:<domain>` tags.
 - **The slim set.** Every hot memory the weight section reports over the
@@ -186,6 +197,12 @@ themes can share an agent. Each writes `proposals/<theme>.json`:
   brief so the tags land on hubs that exist.
 - **Misfiled**: memories that belong in another theme.
 - **Links**: related-but-distinct pairs.
+- **Stale**: memories a later memory in the slice contradicts or supersedes,
+  each with the memory that says so. A partly stale memory keeps its body
+  and gains one opening line, `Correction <date>: <what moved> (<the
+  mnemonic that says so>)`, which you write after checking the superseded
+  phrase is in the body; a wholly stale one joins the next pass's archive
+  set. Neither is a merge.
 - **Hub lines**: the theme's working set, at most twelve lines, most
   costly-to-forget first, each line one rule citing the 1–4 spokes it
   distills; an `evict` list naming lines *of the proposed set* that are

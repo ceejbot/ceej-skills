@@ -37,7 +37,10 @@ Every investigation hangs off one root memory:
 If the user gave you a tag, use it. Otherwise recall for relevant
 investigations by mnemonic. Then:
 
-- No root memory exists → create one and generate a tag.
+- No root memory exists → create one and generate a tag. When the
+  investigation belongs to a project, the root also carries that project's
+  `project:<slug>` tag; the findings never do, so they stay out of the
+  project's lesson recalls and are reached by the research tag.
 - Exactly one matches → use it.
 - Multiple match with no clear winner → ask the user to pick.
 
@@ -51,8 +54,14 @@ facts the library already holds.
 
 ### 3. Fan out agents
 
+Probe before launching: make one cheap call to each MCP-backed source from
+this session, and launch only the lanes that answered. An expired token
+fails silently inside an agent, which cannot ask the user to sign in again.
+
 Launch one agent per source the user scoped (Notion, JIRA, Slack, GitHub, web),
-concurrently. Agents never see this skill — the prompt is the contract, so it
+concurrently. When two agents share a source, split them by topic and give
+each its own mnemonic prefix, or they write the same finding twice under
+different names. Agents never see this skill — the prompt is the contract, so it
 must carry the tag and the memory format verbatim. Template:
 
 > Research this question: <question>. Search <source> only.

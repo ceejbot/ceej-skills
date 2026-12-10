@@ -297,6 +297,9 @@ about 100k to 44k.
   on `keep`. Follow a merge with `edit(keep, remove_tags = …)` to restore a
   clean tag set, and `remove_mnemonics` when the old name should stop
   attracting recall (archives), or leave it when it should (spokes).
+- `edit(new_mnemonic = …)` drops the old name: it does not stay as an alias.
+  When the old name should keep attracting recall, add it back with
+  `add_mnemonics` in a second call.
 - `edit(new_mnemonic = …)` fails with `UNIQUE constraint failed:
   mnemonics.text` when the new name already exists as an alias, on this
   memory or another. Choose a different name, or remove the alias first.
@@ -313,6 +316,12 @@ about 100k to 44k.
   and recall counters (593 of 593 writes verified on the 2026-11 pika pass),
   so a script can retag a corpus. Put `--` before the positional arguments:
   a body that starts with a dash parses as a flag.
+- Ranking counts use. An exact-mnemonic `limit = 1` recall of a hub written
+  today can return an older, well-rated sibling hub instead: on the
+  2026-12-09 running-notes pass `<slug>/habits/design` scored 1.015 against
+  `<slug>/habits/planning` at 1.023. After creating a hub, recall it by exact
+  mnemonic with `limit = 1`; if a sibling comes back, `rate` the new hub
+  useful and repeat.
 - `recall` prints every link a memory has, in both directions, and
   `truncate` shortens only the body. A hub that every spoke of its theme
   links to prints one mnemonic per spoke on each recall.

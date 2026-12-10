@@ -22,6 +22,8 @@ history where it is.
 - The start of a session, before real work begins.
 - Picking work back up after time away ("what were we working on?").
 - Before a meaningful chunk of work, when a plan would help.
+- When a conversation that began as a question turns into work on a repo:
+  the trigger is the first edit, not the first message.
 
 **Skip if:** the ask is a trivial one-off, or the user already knows exactly
 what they want and says so.

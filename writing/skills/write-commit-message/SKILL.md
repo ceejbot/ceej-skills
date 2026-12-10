@@ -1,4 +1,5 @@
 ---
+
 name: write-commit-message
 description: Use before running `git commit`, `gh pr create`, or `gh pr edit`, and when asked to draft a commit message or PR description. In squash-merge repos the PR title and body become the trunk commit, so a PR description is a commit message. A fixup commit the author will autosquash needs only a headline.
 ---
@@ -61,7 +62,7 @@ cannot.
 
 ### 6. Wrap and hand back
 
-Hard-wrap the body at 80 columns. If the user asked for a draft, return it for
+Hard-wrap the body at 72 columns. If the user asked for a draft, return it for
 review. If they authorized the commit or PR, use the draft without asking again.
 
 ## Voice
@@ -78,14 +79,14 @@ them. The reader has the repo and nothing else.
 
 ## Anti-patterns
 
-| Don't                                                   | Why                                                                                                                   |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Accept the default squash message or `gh pr create --fill` | Both concatenate the branch's WIP commits. That is noise in trunk forever.                                         |
-| Narrate the diff                                        | Listing files or restating hunks doubles the length and buries the why, the one thing the message uniquely adds.      |
-| Skip the body on a "small" change                       | The change may be small; the reason rarely is. One sentence still helps.                                              |
-| Put issue numbers in the headline                       | They eat the 50 characters, and tooling reads them from the body anyway.                                              |
-| Write "see PR"                                          | In two years the PR is archived, link-rotted, or behind an org boundary.                                              |
-| Use markdown headers, bold, or tables in the body       | They render as literal `##` and `**` in `git log`, and they signal a change inventory rather than an explanation.     |
+| Don't                                                      | Why                                                                                                               |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Accept the default squash message or `gh pr create --fill` | Both concatenate the branch's WIP commits. That is noise in trunk forever.                                        |
+| Narrate the diff                                           | Listing files or restating hunks doubles the length and buries the why, the one thing the message uniquely adds.  |
+| Skip the body on a "small" change                          | The change may be small; the reason rarely is. One sentence still helps.                                          |
+| Put issue numbers in the headline                          | They eat the 50 characters, and tooling reads them from the body anyway.                                          |
+| Write "see PR"                                             | In two years the PR is archived, link-rotted, or behind an org boundary.                                          |
+| Use markdown headers, bold, or tables in the body          | They render as literal `##` and `**` in `git log`, and they signal a change inventory rather than an explanation. |
 
 ## Examples
 

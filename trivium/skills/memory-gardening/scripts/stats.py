@@ -73,6 +73,8 @@ def parse(path):
         "tags": block("tags"),
         "aliases": block("mnemonics"),
         "links": "links:" in fm,
+        "uuid": scalar("uuid"),
+        "targets": re.findall(r"^- target: (\S+)", fm, re.M),
         "size": len(body.strip()),
         "file": os.path.basename(path),
     }
@@ -100,6 +102,9 @@ def main():
     if not rows:
         print("no memories found in", export_dir)
         return
+    # An export lists a link on its source only, so collect every target in
+    # the store: a spoke that is only ever linked TO is still linked.
+    linked_to = {t for r in rows for t in r["targets"]}
     project_tag = "project:" + slug
     # A whole-store export holds every project. Keep this project's memories:
     # the ones carrying its tag, plus the ones named for it (current or old
@@ -211,7 +216,7 @@ def main():
     spokes = [r for r in rows if kind_of(r) in SPOKE_KINDS or re.search(r"/(worked|avoid|learned)/", r["mn"])]
     no_alias = [r for r in spokes if not r["aliases"]]
     print("spokes: %d; without aliases: %d; without links: %d" % (
-        len(spokes), len(no_alias), sum(1 for r in spokes if not r["links"])))
+        len(spokes), len(no_alias), sum(1 for r in spokes if not r["links"] and r["uuid"] not in linked_to)))
 
     section("weight (cap %d characters; hot memories over it are the slim set)" % CAP)
     own = [r for r in rows if r["mn"].startswith(slug + "/") and "archive" not in r["tags"]]

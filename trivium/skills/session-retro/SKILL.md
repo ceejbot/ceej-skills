@@ -192,7 +192,11 @@ or a changed status is a **one-line patch** to the exported file, not a
 rewrite. Either way, use
 [Editing an existing memory](../../EDITING.md): start from a fresh export,
 patch its file in the four-section format, review the diff, import, and
-verify the persisted body and metadata. If the focus does not exist yet,
+verify the persisted body and metadata. Take every date and time you write
+into the focus from `date` in the same turn, never from a sense of elapsed
+time, and mark a meeting later that day "not yet held as of <stamp>": an
+estimated stamp once turned a 14:45 meeting into an unrecorded past event.
+If the focus does not exist yet,
 create it with `memorize` and tags `["project:<slug>", "seed"]`.
 A FOLLOW-UP asked of a person is verified at its channel, not carried: read
 the DM or thread from the ask's timestamp before writing `open`. Every
