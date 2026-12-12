@@ -51,8 +51,9 @@ asks "did anything surprise you?" fails exactly when it matters.
 - **Written:** the memories created since the scope began: export with the
   project tag and read each file's `created_at`. They count against the cap
   of three. One that is a running copy of a document's rulings is replaced
-  by a pointer to the document (taxonomy, *Between retros*); the rest get
-  their alias and hub placement in step 5.
+  by a pointer to the document (taxonomy, *Between retros*); one that
+  describes a trap a program could catch takes step 3's guard test; the
+  rest get their alias and hub placement in step 5.
 - **Surprised:** scan the scope for the model's own self-corrections ("one
   correction to my earlier report", "I called it wrong", "false alarm"),
   the user's corrections, a tool-error cluster, an amended or reverted
@@ -99,9 +100,43 @@ in the taxonomy's format:
   codebase. Not process (that's worked/avoid), not state (that's
   `current-focus`). `Fact | Where it came from | Why it matters`.
 
-`Why` is non-negotiable in all three. Draft freely, then **rank by cost to
-forget** and keep the top three; the rest are dropped, not parked. A short
-session keeps zero to two. Every kept candidate must pass step 4.
+`Why` is non-negotiable in all three. Draft freely, put every candidate to
+the guard test below, then **rank** what is left **by cost to forget** and
+keep the top three; the rest are dropped, not parked. A short session keeps
+zero to two. Every kept candidate must pass step 4.
+
+**Prevent it; remember only what cannot be prevented.** The **guard** test
+asks of each candidate: could a program have noticed the trap? A wrong
+flag, a step run out of order, a command that needs a check first, a file
+that drifts from its source: each is mechanical, so it gets a guard, and
+the guard replaces the memory. A guard fires on the path the work already
+takes, with nobody recalling anything. Use whatever does that most cheaply:
+a `just` recipe that wraps the raw command, a shell script, a test, a lint
+rule, a hook, a small Rust program. A recipe someone must remember to run
+is a memory kept in a file; wire it into `just ci`, a hook, or the command
+it replaces.
+
+- **Small and inside the repo:** build it now, as part of the retro. Small
+  means a recipe, a script, or a test of a few lines, built and seen to
+  fire in under ten tool calls. Its comment or commit message carries the
+  incident and the `Why`, as the spoke would have. No spoke is saved.
+- **Outside the repo** (the user's shell, global settings, another
+  repository): propose the exact file and change in step 7, and build it
+  on the user's yes.
+- **Larger: a guard session.** A guard that needs design, touches several
+  files, or wants its own tests gets a working session of its own; a tired
+  retro is the wrong place to build it. Save the spoke as usual, end its
+  body with `Guard wanted: <what would catch it>`, and add one FOLLOW-UPS
+  line: `guard: <what> · stops <trap> · added <date> · open`. That line
+  is how the next session-start offers the work. The retro that lands the
+  guard changes the spoke's `Guard wanted` to `Guarded by <path>` and
+  gives the follow-up its tombstone.
+
+A built guard is done when it has been run against the trap and stopped
+it, and run against the ordinary case and let it through. A guard never
+seen to fire is a hope. Guards do not count against the cap of three.
+What stays for memory is judgement: when to do something, whom to ask, why
+a design is the way it is.
 
 ### 4. Dedupe every candidate
 
@@ -123,6 +158,10 @@ Three verdicts:
   body and tags, and `rate` it up. No new memory.
   A **hot** spoke (taxonomy, *Weight: hot and cold*) takes the instance
   as ONE line; its evidence goes in the spoke's cold log.
+  A Covered **avoid** whose trap fired again this session shows that the
+  note did not prevent it: send it to step 3's guard test before
+  reinforcing. Once its guard exists, patch the spoke's `What to try
+  instead` to name the guard and its path.
 - **Related but distinct** — a new spoke whose body names the existing
   mnemonic in a `See also:` line. The link itself is a gardening move,
   made when the export shows the whole neighbourhood at once.
@@ -258,13 +297,17 @@ recorded on FOLLOW-UPS.
 
 ### 7. Confirm with the user, with the bill
 
-Show a table: mnemonic · reinforced or new · aliases · hub placement. Ask if
-any should be edited or dropped before they cement. For a smooth-sailing
+Show a table: mnemonic · reinforced or new · aliases · hub placement. Add a
+row for each guard: its path · the trap it stops · built, proposed, or
+follow-up. A proposed guard waits here for the user's yes. Ask if any
+should be edited or dropped before they cement. For a smooth-sailing
 session, report the maintenance done instead.
 
 Close with one line, every time: `retro cost: <N> tool calls · <M> new
-memories · <K> reinforced`. A retro past forty calls or three new memories
-is the signal that the gate or the cap was skipped; say which.
+memories · <K> reinforced · <G> guards`. A retro past forty calls or three
+new memories is the signal that the gate or the cap was skipped; say which.
+Guard work counts in the calls; say so when it is what carried the retro
+past forty.
 
 ## Smooth sailing is a valid outcome
 
@@ -295,6 +338,7 @@ on the same scope produces invented lessons; decline it and say why.
 | Skip the `Why` field                                   | Without the reason, the lesson can't generalize.                                          |
 | Ask the user whether anything surprised them           | The record holds the surprises; a tired user does not. Step 0 enumerates, the user vetoes. |
 | Save a fourth spoke because it is also true            | Three is the cap. A lesson worth keeping recurs and is saved then; the corpus stays recallable. |
+| Save or reinforce a spoke for a trap a program could catch | A memory helps only the reader who is already suspicious. A guard helps the one who is thinking about something else, which is when the trap fires. |
 | Patch the focus after a release because "only skills changed" | A tag is a frontier move. The next session-start inherits a FRONTIER two releases old and re-plans shipped work. |
 
 ## Example
@@ -322,11 +366,11 @@ You: [recall("ratatui-clock/habits/rendering", tags=["project:ratatui-clock"], l
 User: yes
 You: [memorize ×2, edit add_mnemonics ×1, export/patch/import existing hub,
      link ×2, one-line patch to current-focus; verify bodies and filtered recalls]
-     retro cost: 14 tool calls · 2 new memories · 0 reinforced
+     retro cost: 14 tool calls · 2 new memories · 0 reinforced · 0 guards
 ```
 
 A smooth-sailing session reads: "Step 0: one commit landed, no corrections
 in the record. Today went the way the saved lessons predicted. I rated
 habits/rendering up and added the alias 'why does the clock flicker?' to
 single-swap-per-frame, which took two tries to find. retro cost: 4 tool
-calls · 0 new · 1 reinforced."
+calls · 0 new · 1 reinforced · 0 guards."
