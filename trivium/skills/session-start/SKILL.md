@@ -134,8 +134,13 @@ Let the params cap the pull. A tag-wildcard dump (`recall(tags =
 ### 5. Confirm the focus with the user
 
 Summarize the recalled FRONTIER in one or two sentences, and surface the hub
-lines or spokes that bear on it ("last time we learned X"). Ask: **is this
-what you want to work on this session?**
+lines or spokes that bear on it ("last time we learned X"). Then list the
+**open proposals**: every `proposal: … · open` line in the follow-ups
+(`rg -n '^- proposal:' <ledger>/follow-ups.md`, or the focus's FOLLOW-UPS),
+oldest first, each in its one sentence with its date. They are waiting on
+the user, who may answer one, drop one, or leave them; an answer or a drop
+closes the line as the project closes any follow-up. Ask: **is this what
+you want to work on this session?**
 
 If the user redirects, re-run step 4 against the new focus before planning.
 
@@ -195,16 +200,19 @@ meaningful next time.
 ### 8. Check the between-retros rule
 
 ```
-rg -n 'Between retros' AGENTS.md CLAUDE.md
+rg -n 'Between retros|proposal' AGENTS.md CLAUDE.md
 ```
 
 The rule governs the `memorize` calls this session makes before its retro
-(taxonomy, *Between retros*): three kinds of thing, each written once, and a
-decision about a document goes into the document. It only works from the
-agent instruction file, which is in context when no skill is. A project
-bootstrapped before the rule existed lacks it: add the second paragraph of
-`project-trivia-setup` step 5's block to the instruction file the project
-already uses, and tell the user. Done when the file has the paragraph.
+(taxonomy, *Between retros*): three kinds of thing, each written once, a
+decision about a document goes into the document, and a proposal the user
+passes over goes into a file. It only works from the agent instruction
+file, which is in context when no skill is. A project bootstrapped before
+the rule existed lacks it, and one bootstrapped before 2026-12 lacks the
+sentence on proposals: add the second paragraph of `project-trivia-setup`
+step 5's block, or its missing sentence, to the instruction file the
+project already uses, and tell the user. Done when the file has the
+paragraph, proposals sentence included.
 
 ### 9. Plan before editing
 

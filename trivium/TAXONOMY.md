@@ -182,8 +182,23 @@ goes stale between rewrites. In one 2026-11 session two such copies each said
 the user had not ruled after she had, one was rewritten six times, and the
 retro's budget of three was spent before the retro began.
 
-This rule has to reach a session that never invokes a trivium skill, so its
-short form lives in the project's agent instruction file:
+**An open proposal waits in a file.** A proposal is anything the agent put
+to the user that needs an answer: a recommendation, a question, each item of
+a numbered list of suggestions. A user answers the part they have attention
+for, and the rest scrolls away. When a reply covers some proposals and
+passes over others, write the ones passed over into a file in that same
+turn: the open list of the document under work, or the project's follow-ups
+(the ledger file where the project declares a ledger directory, FOLLOW-UPS
+otherwise). One line each: `proposal: <what, in one sentence> · added
+<date> · open`. A proposal longer than its line is written whole to a file
+beside the work, and the line names the path. Close the reply with one line
+naming the proposals still open. A proposal stays `open` until the user
+answers it or drops it; silence does neither. In one 2026-12 session a
+planning process proposed at the end of a long day was recorded as "given in
+chat and in no file", and the proposal itself was never written down.
+
+These rules have to reach a session that never invokes a trivium skill, so
+their short form lives in the project's agent instruction file:
 `project-trivia-setup` writes it there and `session-start` checks for it.
 
 ## Weight: hot and cold

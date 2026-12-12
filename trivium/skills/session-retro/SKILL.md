@@ -59,12 +59,21 @@ asks "did anything surprise you?" fails exactly when it matters.
   the user's corrections, a tool-error cluster, an amended or reverted
   commit, and a review finding that changed a verdict. Each hit is a
   candidate for step 3.
+- **Unanswered:** scan the scope for every **proposal** the agent made
+  (taxonomy, *Between retros*): a recommendation, a question, each item of
+  a numbered list of suggestions. Mark each one answered, dropped by the
+  user, or passed over. A passed-over proposal gets its `proposal:` line
+  in the follow-ups now, and its full text in a file when it is longer
+  than the line; one that already has its line is left alone. Done when
+  every proposal in scope is answered, dropped, or on a line in a file.
 
 Present the lists in a line or two each and let the user **veto**, not
-recall. All empty, or the last retro under two hours old in this project: run
-the *Smooth sailing* pass below and stop. Budget for that pass: five tool
-calls. Any list non-empty: continue with the candidates as step 3's
-starting set.
+recall. Read the Unanswered list out as it stands and ask for nothing: the
+user may answer one, and the rest keep their lines. Landed, Written, and
+Surprised all empty, or the last retro under two hours old in this project:
+run the *Smooth sailing* pass below and stop. Budget for that pass: five
+tool calls, the proposal lines apart. Any of those three non-empty:
+continue with the candidates as step 3's starting set.
 
 ### 1. Recall the hubs for the themes this session touched
 
@@ -299,7 +308,9 @@ recorded on FOLLOW-UPS.
 
 Show a table: mnemonic · reinforced or new · aliases · hub placement. Add a
 row for each guard: its path · the trap it stops · built, proposed, or
-follow-up. A proposed guard waits here for the user's yes. Ask if any
+follow-up. A proposed guard waits here for the user's yes. Under the
+table, list the proposals still open, one line each with its date, so the
+user sees what is waiting on them. Ask if any
 should be edited or dropped before they cement. For a smooth-sailing
 session, report the maintenance done instead.
 
@@ -337,6 +348,7 @@ on the same scope produces invented lessons; decline it and say why.
 | Write a lesson whose content is "be more careful"      | Too vague to match a future situation. Be specific or skip.                               |
 | Skip the `Why` field                                   | Without the reason, the lesson can't generalize.                                          |
 | Ask the user whether anything surprised them           | The record holds the surprises; a tired user does not. Step 0 enumerates, the user vetoes. |
+| Record that a proposal "was given in chat"             | The chat is gone at the next session and the user never answered. Write the proposal to a file and its `proposal:` line to the follow-ups. |
 | Save a fourth spoke because it is also true            | Three is the cap. A lesson worth keeping recurs and is saved then; the corpus stays recallable. |
 | Save or reinforce a spoke for a trap a program could catch | A memory helps only the reader who is already suspicious. A guard helps the one who is thinking about something else, which is when the trap fires. |
 | Patch the focus after a release because "only skills changed" | A tag is a frontier move. The next session-start inherits a FRONTIER two releases old and re-plans shipped work. |

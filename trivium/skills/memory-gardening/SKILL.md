@@ -203,6 +203,14 @@ themes can share an agent. Each writes `proposals/<theme>.json`:
   mnemonic that says so>)`, which you write after checking the superseded
   phrase is in the body; a wholly stale one joins the next pass's archive
   set. Neither is a merge.
+- **Guards**: every `avoid` spoke, and every `learned` spoke about a tool,
+  whose trap a program could catch. The test is the **guard** test in
+  `../session-retro/SKILL.md` step 3; copy its paragraph into the brief,
+  since the agent never sees that file. For each: the spoke, the guard in
+  one sentence, where it would fire (a `just` recipe, a hook, a test, a
+  lint rule, a wrapper), and its size, small or a session of its own.
+  Spokes whose body already says `Guarded by <path>` are listed apart with
+  the path, for step 8 to check.
 - **Hub lines**: the theme's working set, at most twelve lines, most
   costly-to-forget first, each line one rule citing the 1–4 spokes it
   distills; an `evict` list naming lines *of the proposed set* that are
@@ -221,7 +229,8 @@ themes can share an agent. Each writes `proposals/<theme>.json`:
 Validate the set with a script before reading it: every mnemonic exists in
 the export, none is claimed by two themes or two merge sets, every merge set
 has a body and aliases, every link endpoint resolves, no proposed alias
-repeats an existing one, every hub line parses. Normalize shapes first: an
+repeats an existing one, every hub line parses, every guard names a spoke
+in its slice. Normalize shapes first: an
 agent will write an alias as a bare string where the schema wants a list.
 Then read every merge set and hub line yourself; reject with a reason or
 accept. A merge set whose agent notes that the members run different checks
@@ -286,11 +295,33 @@ Done when every list has run, a fresh export shows every `memorize` op's
 body and tags persisted, and each logged failure is either expected or
 resolved by hand.
 
-### 8. Turn process lessons into skill patches
+### 8. Turn lessons into guards and skill patches
 
-Every `avoid` spoke under `theme:memory` is a bug report against the trivium
-skills: a recall that used two tags, an `edit` that tried to change content,
-a focus pointer nobody verified. For each, patch the skill step it names. A
+A lesson a program can enforce stops being a lesson anyone has to recall.
+Two kinds leave memory here.
+
+**Guards.** Gather step 5's `guards` lists into one table, ranked by
+`recall_count`: the traps a session keeps looking up are the traps that
+keep firing. Show the user the top ten, each with its proposed guard and
+size, and let them pick. A pick gets the retro's two markers (session-retro
+step 3): the spoke's body ends `Guard wanted: <what would catch it>`,
+patched by [Editing an existing memory](../../EDITING.md), and the
+follow-ups gain `guard: <what> · stops <trap> · added <date> · open`. A
+gardening pass builds no guards: a small one goes to the next working
+session, a larger one gets a session of its own. The rest of the table
+goes into the close report by count, and comes back at the next pass.
+
+Then check the guards that exist. For each spoke marked `Guarded by
+<path>`: the path exists and still names the trap, or the spoke goes back
+to `Guard wanted` with a new follow-up line. A guarded spoke whose guard
+holds and whose recalls have stopped joins the next pass's archive set.
+
+Done when every pick has both markers and every `Guarded by` path has been
+read.
+
+**Skill patches.** Every `avoid` spoke under `theme:memory` is a bug report
+against the trivium skills: a recall that used two tags, an `edit` that
+tried to change content, a focus pointer nobody verified. For each, patch the skill step it names. A
 spoke that is also a general lesson stays (tagged `general:agent-process`,
 linked from `general/habits/agent-process`); one that was only a bug report
 merges into the history memory.
@@ -307,7 +338,8 @@ finished: add an alias or fix a tag and rerun. `rate` what came back.
 ### 10. Close
 
 Report to the user: memories before and after, merges applied, hubs written,
-aliases added, skills patched, and the verification query with its result.
+aliases added, skills patched, guards picked and guards left on the table,
+and the verification query with its result.
 Run `session-retro`; a gardening pass that found a new drift pattern has a
 lesson for this skill.
 

@@ -15,4 +15,7 @@ spoke (`ceej-skills/avoid/<handle>` or `ceej-skills/learned/<handle>`,
 tagged `project:ceej-skills`, its kind, and one `theme:`), and leave it for
 the retro. A decision about a document goes into that document's own decided
 list in the turn it is made; memory gets one pointer to the document at the
-retro.
+retro. A proposal of yours that the user's reply passes over goes into a
+file in that turn (the document's open list, or the focus's FOLLOW-UPS) as
+`proposal: <what> · added <date> · open`, and your reply ends with one
+line naming the proposals still open.
