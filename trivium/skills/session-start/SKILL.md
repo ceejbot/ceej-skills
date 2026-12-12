@@ -1,6 +1,6 @@
 ---
 name: session-start
-description: Use at the start of a working session, when the user says "let's get started" / "what were we working on" / "let's pick this back up", or before beginning a meaningful chunk of work. Recalls the project's current focus, the habit hubs that bear on it, and the few relevant lessons; verifies the focus's forward claims against the code; confirms direction; enters plan mode.
+description: Use at the start of a working session, when the user says "let's get started" / "what were we working on" / "let's pick this back up", or before beginning a meaningful chunk of work. Recalls the project's current focus, the habit hubs for the session's task, and the few relevant lessons; verifies the focus's forward claims against the code; confirms direction; enters plan mode.
 ---
 
 # Session Start
@@ -95,8 +95,15 @@ outrank this one's.
 
 ### 4. Recall the lessons — hubs first, then the probes
 
-From the focus's FRONTIER and NEXT sections, name the one or two themes the
-session is about to work in. Recall their hubs by mnemonic:
+Name the session's **task**: what the user asked for as they opened the
+session, or, when they asked for nothing, the focus's NEXT. Then name the
+two or three themes the task works in, from the project's list in
+`<slug>/conventions`, by what the session will do as well as what it
+changes: merging, releasing, or watching CI is work in the tooling theme,
+and touching a test or a red check is work in the testing theme, whatever
+the change is about. A session opened to land six pull requests read the
+focus as deployment state, loaded that hub alone, and broke two rules of the
+tooling hub within the hour. Recall the themes' hubs by mnemonic:
 
 ```
 recall(query = "<slug>/habits/<theme>", tags = ["project:<slug>"], limit = 1)
@@ -113,12 +120,12 @@ today's, by exact mnemonic with `limit = 1`, and leave the rest cold.
 Then a task probe for spokes the hubs may not carry:
 
 ```
-recall(query = "<the NEXT sentence, in plain words>", tags = ["project:<slug>"],
-       full_text_search = "<a distinctive word from NEXT>",
+recall(query = "<the task, in plain words>", tags = ["project:<slug>"],
+       full_text_search = "<a distinctive word from the task>",
        limit = 3, truncate = 500, exclude_tags = ["archive"])
 ```
 
-When NEXT touches a named **mechanism** — a containment check, a wire
+When the task touches a named **mechanism** — a containment check, a wire
 format, a cache header — add one probe keyed on the mechanism itself, not
 the task: the spoke that predicts a bug in that code often sits lineless
 under another theme, where a task-worded probe never lands.
@@ -140,9 +147,10 @@ lines or spokes that bear on it ("last time we learned X"). Then list the
 oldest first, each in its one sentence with its date. They are waiting on
 the user, who may answer one, drop one, or leave them; an answer or a drop
 closes the line as the project closes any follow-up. Ask: **is this what
-you want to work on this session?**
+you want to work on this session?** A user who opened with a task has
+answered: say where the focus's NEXT differs from it instead of asking.
 
-If the user redirects, re-run step 4 against the new focus before planning.
+If the user redirects, re-run step 4 against the new task before planning.
 
 ### 6. Verify the NEXT claims before they enter the plan
 
@@ -226,7 +234,7 @@ code is written.
 
 | Don't                                                    | Why                                                                                          |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `recall` everything tagged `project:<slug>`              | That's the universe. Load the hubs, one task probe keyed on today's focus, and one mechanism probe when NEXT names one. |
+| `recall` everything tagged `project:<slug>`              | That's the universe. Load the task's hubs, one task probe, and one mechanism probe when the task names one. |
 | Pass two tags to `recall`                                | OR semantics: the second tag pulls in other projects, which can outrank this one's seeds.     |
 | Plan against a NEXT item without reading its source      | Three sessions of this project's history lost their first hour to a stale pointer.           |
 | Plan against a stale focus without confirming            | Step 5 exists to verify direction before investing in a plan.                                |
