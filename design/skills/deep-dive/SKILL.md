@@ -27,7 +27,7 @@ Your own assumptions are branches of the tree. When you notice yourself filling 
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, code, docs, tools), dispatch a sub-agent to find it. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. When a frontier question can't be answered by reasoning or lookup — it has to be felt out in running code — invoke the `prototype` skill and let the answer come back as a settled prerequisite. The _decisions_ are made together: put each to the user and wait.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, code, docs, tools), read it yourself when a lookup or two settles it. When the fact takes an exploration, one large enough to repay a sub-agent's start-up reading, dispatch a sub-agent to find it. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. When a frontier question can't be answered by reasoning or lookup — it has to be felt out in running code — invoke the `prototype` skill and let the answer come back as a settled prerequisite. The _decisions_ are made together: put each to the user and wait.
 
 ## Capture as you go
 
