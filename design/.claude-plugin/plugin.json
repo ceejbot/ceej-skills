@@ -1,6 +1,6 @@
 {
 	"name": "design",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Design-phase skills: deep-dive a plan to shared understanding, maintain the project's domain model with a glossary and ADRs, and prototype to answer questions reasoning can't",
 	"author": {
 		"name": "ceej",
